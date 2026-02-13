@@ -1,8 +1,84 @@
-# Problema
+# Implementación del Patrón Creacional
 
-La creación del pedido tenía validaciones, cálculo de totales, actualización de stock y envío de notificaciones todo en la vista.
-# Solucion Arquitectonica
-# Service Layer
-# Factor
-# Builder
-# Snippet Clave
+---
+
+## Módulo: Creación de Pedido
+
+### Problema
+
+La creación del pedido implicaba:
+
+- Validar productos
+- Calcular el total
+- Crear detalles del pedido
+- Guardar en base de datos
+- Enviar notificación al usuario
+
+Toda esta lógica estaba mezclada en la vista (`View`), generando:
+
+- Alto acoplamiento
+- Violación del principio SRP
+- Dificultad para mantenimiento
+- Código difícil de probar
+
+---
+
+## Solución Arquitectónica
+
+Se refactorizó la funcionalidad aplicando:
+
+- Clean Architecture
+- Principios SOLID
+- Patrones Creacionales (Builder + Factory)
+- Service Layer
+
+---
+
+###  Service Layer
+
+Se creó **PedidoService** para orquestar el flujo de negocio.
+
+Responsabilidades:
+
+- Obtener usuario
+- Construir el pedido usando el Builder
+- Invocar la notificación
+- Desacoplar la vista de la lógica
+
+La vista ahora solo captura el request y llama al servicio.
+
+---
+
+###  Builder Pattern
+
+Se implementó **Builder**
+
+Permite:
+
+- Construir el pedido paso a paso
+- Validar que tenga productos
+- Calcular total antes de guardar
+- Garantizar consistencia del objeto
+
+Se implementó con **Fluent Interface**.
+
+---
+
+### 3️⃣Factory Pattern
+
+Se implementó **Factory** en **infra/**.
+
+Responsabilidad:
+
+- Decidir qué tipo de notificador usar según variable de entorno.
+
+Comportamiento:
+
+- `ENV_TYPE=PROD` → EmailReal
+- `ENV_TYPE=DEV` → EmailMock
+
+Esto permite cambiar comportamiento sin modificar el código del servicio.
+
+---
+
+## Diagrama Simplificado de Interacción
