@@ -1,7 +1,5 @@
 # Implementación del Patrón Creacional
 
----
-
 ## Módulo: Creación de Pedido
 
 ### Problema
@@ -21,7 +19,7 @@ Toda esta lógica estaba mezclada en la vista (`View`), generando:
 - Dificultad para mantenimiento
 - Código difícil de probar
 
----
+
 
 ## Solución Arquitectónica
 
@@ -32,7 +30,7 @@ Se refactorizó la funcionalidad aplicando:
 - Patrones Creacionales (Builder + Factory)
 - Service Layer
 
----
+
 
 ###  Service Layer
 
@@ -47,7 +45,7 @@ Responsabilidades:
 
 La vista ahora solo captura el request y llama al servicio.
 
----
+
 
 ###  Builder Pattern
 
@@ -62,7 +60,7 @@ Permite:
 
 Se implementó con **Fluent Interface**.
 
----
+
 
 ### Factory Pattern
 
@@ -79,14 +77,17 @@ Comportamiento:
 
 Esto permite cambiar comportamiento sin modificar el código del servicio.
 
----
+
 
 ## Snippet CLave
 
 ### service.py
 
+
 from proyecto.proyecto.Builder import PedidoBuilder
+
 from proyecto.proyecto.Factory import NotificadorFactory
+
 from proyecto.proyecto.models import Usuario
 
 
